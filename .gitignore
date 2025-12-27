@@ -1,0 +1,22 @@
+# MSVC build artifacts
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.lib
+*.dll
+
+# VS Code
+.vscode/
+
+# Python
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# Rust (если где-то будет)
+target/
+
+# Other
+*.log
+.DS_Store
