@@ -32,9 +32,7 @@
   #include <windows.h>
 #endif
 
-// -------------------------
 // Быстрый PRNG: splitmix64 + xorshift128+
-// -------------------------
 struct SplitMix64 {
     std::uint64_t x;
     explicit SplitMix64(std::uint64_t seed) : x(seed) {}
@@ -87,13 +85,13 @@ static std::uint64_t make_seed_u64() {
     return a ^ (b + 0x9E3779B97F4A7C15ULL);
 }
 
-// -------------------------
+
 // Проверка принадлежности Ω
 // Лемниската Бернулли в декартовых координатах:
 //   (x^2 + y^2)^2 = 2 a^2 (x^2 - y^2)
 // Внутри лемнискаты: (x^2 + y^2)^2 <= 2 a^2 (x^2 - y^2) и (x^2 - y^2) >= 0
 // Вне круга радиуса a: x^2 + y^2 >= a^2
-// -------------------------
+
 static inline bool in_region(double x, double y, double a) {
     const double x2 = x * x;
     const double y2 = y * y;

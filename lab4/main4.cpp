@@ -36,9 +36,9 @@
     #endif
 #endif
 
-// ------------------------------
+
 // Seed from OS (Unix /dev/random preferred), else std::random_device
-// ------------------------------
+
 static std::uint64_t system_seed_u64() {
 #if defined(__unix__) || defined(__APPLE__)
     const char* paths[] = {"/dev/random", "/dev/urandom"};
@@ -58,9 +58,9 @@ static std::uint64_t system_seed_u64() {
     return s;
 }
 
-// ------------------------------
+
 // SplitMix64 (seed expander)
-// ------------------------------
+
 struct SplitMix64 {
     std::uint64_t x;
     explicit SplitMix64(std::uint64_t seed) : x(seed) {}
